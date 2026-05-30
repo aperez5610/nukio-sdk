@@ -1,4 +1,5 @@
 import axios, { type AxiosInstance } from "axios";
+import { createGeneratedApis } from "./generated";
 
 export type NukioConfig = {
   baseUrl?: string;
@@ -15,6 +16,8 @@ export class NukioClient {
   private http: AxiosInstance;
   private token?: string;
 
+  public api: ReturnType<typeof createGeneratedApis>;
+
   constructor(config: NukioConfig = {}) {
     this.token = config.token;
 
@@ -25,6 +28,8 @@ export class NukioClient {
         "User-Agent": "nukio-sdk"
       }
     });
+
+    this.api = createGeneratedApis(this.request.bind(this));
   }
 
   setToken(token: string) {
@@ -43,21 +48,15 @@ export class NukioClient {
   }
 
   async getAllDevices() {
-    const res = await this.http.get(
-      this.authPath("/device/getalldevices/authorization")
-    );
-    return res.data;
+    return this.api.device.getallDevices();
   }
 
   async getDevice(deviceID: string) {
-    const res = await this.http.get(
-      this.authPath(`/device/getdevice/${deviceID}/authorization`)
-    );
-    return res.data;
+    return this.api.device.getDevice(deviceID);
   }
 
   async request<T = any>(
-    method: "GET" | "POST" | "PUT" | "DELETE",
+    method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
     path: string,
     data?: any
   ): Promise<T> {

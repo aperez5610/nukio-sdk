@@ -1,0 +1,23 @@
+{
+  "name": "@aperez5610/nukio-sdk",
+  "version": "1.0.0",
+  "description": "SDK TypeScript para Nukio API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "openapi.json", "openapi.yaml"],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": ["nukio", "sdk", "api", "gps"],
+  "author": "Alejandro Perez",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}

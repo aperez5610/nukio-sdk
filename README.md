@@ -17,13 +17,13 @@ Official TypeScript/JavaScript SDK for the Nukio Asset Protection API.
 ## Installation
 
 ```bash
-npm install @aperez5610/nukio-sdk
+npm install nukio-sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { NukioClient } from "@aperez5610/nukio-sdk";
+import { NukioClient } from "nukio-sdk";
 
 const nukio = new NukioClient();
 

@@ -9,7 +9,6 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": false,
     "exactOptionalPropertyTypes": false,
-    "ignoreDeprecations": "6.0"
   },
   "include": ["src"]
 }
